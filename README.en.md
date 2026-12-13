@@ -12,7 +12,7 @@
 
 </div>
 
-The GIF above is a silent loop. The full clips in the Demo section below include audio and play inline on this page.
+The GIF above is a silent loop. The full clips in the Demo section below include audio and play inline on this page (the player starts muted — click the volume button to hear the sound).
 
 ## 🧩 What it is
 
@@ -22,7 +22,7 @@ The workflow starts from a BPM beat grid, then plans shots, transitions, and mus
 
 ## 🎬 Demo
 
-All six clips below play inline in this README (with audio). A repository MP4 download link is provided under each player.
+All six clips below play inline in this README. A repository MP4 download link is provided under each player.
 
 **1. Cyber glitch VJ (visual-model path)**
 
