@@ -37,9 +37,9 @@ SHOW OPEN SLAM 是一个遵循 Agent Skills 规范的视频创作技能，产出
 
 |   |   |
 |---|---|
-| https://github.com/user-attachments/assets/d0f409b1-2f60-42b1-a3e7-f3de0478b17c | https://github.com/user-attachments/assets/c7c22a64-6fc3-49a2-b025-c768c43fab6f |
+| https://github.com/user-attachments/assets/4ff56e21-2427-4f8b-863a-61c2cc777903 | https://github.com/user-attachments/assets/2909176b-2a59-4029-9924-983d248a6e21 |
 | <b>1</b><br><small>1280×720 · 24fps · 10s · <a href="./assets/videos/doubao-cyber-glitch-10s.mp4">⬇️ MP4</a></small> | <b>2</b><br><small>1280×720 · 24fps · 12s · <a href="./assets/videos/doubao-gold-dust-12s.mp4">⬇️ MP4</a></small> |
-| https://github.com/user-attachments/assets/c8c707aa-79ab-4a65-b6af-03162e60bccd | https://github.com/user-attachments/assets/af2981b2-effe-4f07-bde2-5b0618088c8b |
+| https://github.com/user-attachments/assets/277d8c59-40da-4aa0-ae4f-6777a889ec8b | https://github.com/user-attachments/assets/33af957c-523e-4f7e-94a8-de8c39ed2e74 |
 | <b>3</b><br><small>1280×720 · 24fps · 15s · <a href="./assets/videos/doubao-oriental-ink-15s.mp4">⬇️ MP4</a></small> | <b>4</b><br><small>1920×1080 · 30fps · 10s · 128 BPM · <a href="./assets/videos/code-swiss-kinetic-10s.mp4">⬇️ MP4</a></small> |
 
 四条样片在标题出现前不含任何文字、数字或水印，结尾统一为正立两行 `SHOW OPEN`，均配有分层合成的无人声电子乐。
