@@ -15,8 +15,6 @@
 
 </div>
 
-The clips in the Demo section below include audio and play inline on this page (the player starts muted — click the volume button to hear the sound).
-
 **Contents**: [What it is](#-what-it-is) · [Demo](#-demo) · [Features](#-features) · [Styles](#-styles) · [How a run works](#-how-a-run-works) · [Install](#-install) · [Prompt examples](#-prompt-examples) · [Repository layout](#-repository-layout) · [License](#-license)
 
 ## 🧩 What it is
@@ -112,8 +110,6 @@ mkdir -p .claude/skills && cp -r skills/show-open-slam .claude/skills/
 For clients without a skill mechanism, paste [`SKILL.md`](./skills/show-open-slam/SKILL.md) and the needed `references/` documents into custom instructions or project context. All content is platform-neutral Markdown.
 
 ## 💡 Prompt examples
-
-You do not need to specify every parameter up front — anything missing is filled with defaults and confirmed with you at the two checkpoints.
 
 > Make a 10-second opener for PULSE WAVE, an electronic music label. It will play on the big screen at an outdoor festival: young, cool, strongly neon vibes, and the words PULSE WAVE appear at the end.
 
