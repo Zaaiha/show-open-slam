@@ -2,7 +2,7 @@
 
 # 🎬 SHOW OPEN SLAM
 
-### A beat-grid driven Agent Skill for AI title-opener videos
+### Beat-Grid Title Opener Skill
 
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-SKILL.md-1f2937?style=flat-square)](https://github.com/anthropics/skills)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10b981?style=flat-square)](./LICENSE)
@@ -60,20 +60,16 @@ Every clip keeps the screen free of text, numbers, and watermarks until the end 
 
 ## 🎨 Styles
 
-![Eight style overview](./assets/images/style-map.png)
-
-| # | Style | Visual keywords | Reference BPM | Support | Prompt |
-| --- | --- | --- | --- | --- | --- |
-| 1 | Luxury gold particles | Champagne gold, crystal shards, converging metal | ~155 | ✅ Native | [01](./examples/01-luxury-gold-particles.md) |
-| 2 | Cyber glitch VJ | RGB split, glitch slices, HUD tunnels | ~120 | ✅ Native | [02](./examples/02-cyber-glitch-vj.md) |
-| 3 | Synthwave neon | Purple/pink/cyan, grid horizon, synthwave | ~110 | ✅ Native | [03](./examples/03-synthwave-neon.md) |
-| 4 | Tech business HUD | Blue-white beams, networks, data rings | ~124 | ✅ Native | [04](./examples/04-tech-hud-blue.md) |
-| 5 | Minimal kinetic type | Flat background, large type, hard-cut layout | ~128 | ✅ Native | [05](./examples/05-minimal-kinetic-type.md) |
-| 6 | 3D liquid chrome | Liquid metal, holographic reflection, brushed mirror | ~100 | ✅ Native | [06](./examples/06-liquid-chrome-logo.md) |
-| 7 | Red-and-gold oriental | Gilded ink wash, auspicious clouds, calligraphic title | ~120 | 🟡 Partial | [07](./examples/07-red-gold-oriental.md) |
-| 8 | Vaporwave VHS | Pink/cyan contrast, CRT scanlines, tape noise | ~96 | 🟡 Partial | [08](./examples/08-vaporwave-vhs.md) |
-
-> 🟡 Partial means the style is supported, but representational elements (zodiac animals, ink objects, plaster busts) require user-supplied reference images rather than free generation. Realistic human likenesses, public figures, and recognizable IP are out of scope.
+| # | Style | Visual keywords | Reference BPM | Prompt |
+| --- | --- | --- | --- | --- |
+| 1 | Luxury gold particles | Champagne gold, crystal shards, converging metal | ~155 | [01](./examples/01-luxury-gold-particles.md) |
+| 2 | Cyber glitch VJ | RGB split, glitch slices, HUD tunnels | ~120 | [02](./examples/02-cyber-glitch-vj.md) |
+| 3 | Synthwave neon | Purple/pink/cyan, grid horizon, synthwave | ~110 | [03](./examples/03-synthwave-neon.md) |
+| 4 | Tech business HUD | Blue-white beams, networks, data rings | ~124 | [04](./examples/04-tech-hud-blue.md) |
+| 5 | Minimal kinetic type | Flat background, large type, hard-cut layout | ~128 | [05](./examples/05-minimal-kinetic-type.md) |
+| 6 | 3D liquid chrome | Liquid metal, holographic reflection, brushed mirror | ~100 | [06](./examples/06-liquid-chrome-logo.md) |
+| 7 | Red-and-gold oriental | Gilded ink wash, auspicious clouds, calligraphic title | ~120 | [07](./examples/07-red-gold-oriental.md) |
+| 8 | Vaporwave VHS | Pink/cyan contrast, CRT scanlines, tape noise | ~96 | [08](./examples/08-vaporwave-vhs.md) |
 
 ## 🔄 How a run works
 
@@ -94,7 +90,7 @@ flowchart LR
 
 Optional items can be skipped and are filled with defaults:
 
-- **End title text** (required): `SHOW OPEN`, a brand name, or an event name. All-caps English gives the most stable particle-typography results.
+- **End title text** (required): `SHOW OPEN`, a brand name, or an event name.
 - **Duration and aspect ratio**: 3–15 seconds, 10 by default; 16:9 for LED and landscape, 9:16 for short video.
 - **Playback context**: LED wall, launch event, mobile preview, or live stream. This drives resolution and flash-safety choices.
 - **Style and palette**: eight styles to choose from; when unsure, a few multiple-choice questions narrow the direction.
@@ -124,7 +120,6 @@ Optional items can be skipped and are filled with defaults:
 
 - The skill ships no video model of its own; visual quality depends on the third-party generation platform and its account quota.
 - Measured self-checks require local `ffmpeg`, Python 3, numpy, and Pillow.
-- Representational elements in styles such as the oriental variant need user-supplied reference images; animals, people, and objects are not generated from imagination.
 - Realistic human likenesses, public figures, recognizable IP, and trademarked content are out of scope.
 - The code-render path suits graphic and typographic pieces, not live-action realism.
 
@@ -157,7 +152,7 @@ For clients without a skill mechanism, paste [`SKILL.md`](./skills/show-open-sla
 │   └── references/               # Reference documents
 ├── examples/                     # Copy-ready prompts for eight styles
 ├── assets/
-│   ├── images/                   # Style map, cover frames and preview gif
+│   ├── images/                   # Cover frames and preview gif
 │   └── videos/                   # Sample MP4 clips with audio
 ├── LICENSE
 ├── README.md                     # Chinese

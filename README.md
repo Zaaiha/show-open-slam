@@ -2,7 +2,7 @@
 
 # 🎬 SHOW OPEN SLAM
 
-### 节拍网格驱动的 AI 开场视频生成技能
+### 节拍网格驱动的 AI 舞台开场 skill · Beat-Grid Title Opener Skill
 
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-SKILL.md-1f2937?style=flat-square)](https://github.com/anthropics/skills)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10b981?style=flat-square)](./LICENSE)
@@ -60,20 +60,16 @@ SHOW OPEN SLAM 是一个遵循 Agent Skills 规范的视频创作技能，产出
 
 ## 🎨 风格
 
-![八套风格一览](./assets/images/style-map.png)
-
-| # | 风格 | 视觉关键词 | 参考 BPM | 支持度 | 提示词 |
-| --- | --- | --- | --- | --- | --- |
-| 1 | 奢华黑金粒子 | 香槟金、晶体碎片、金属汇聚 | ~155 | ✅ 原生 | [01](./examples/01-luxury-gold-particles.md) |
-| 2 | 赛博故障 VJ | RGB 色差、故障切片、HUD 隧道 | ~120 | ✅ 原生 | [02](./examples/02-cyber-glitch-vj.md) |
-| 3 | 霓虹合成器浪潮 | 紫粉青、网格地平线、synthwave | ~110 | ✅ 原生 | [03](./examples/03-synthwave-neon.md) |
-| 4 | 科技商务蓝 HUD | 蓝白光线、点线网络、数据圆环 | ~124 | ✅ 原生 | [04](./examples/04-tech-hud-blue.md) |
-| 5 | 极简动力学字 | 单色背景、大字块、硬切排版 | ~128 | ✅ 原生 | [05](./examples/05-minimal-kinetic-type.md) |
-| 6 | 三维液态铬 | 液态金属、全息反射、拉丝镜面 | ~100 | ✅ 原生 | [06](./examples/06-liquid-chrome-logo.md) |
-| 7 | 红金国风 | 鎏金水墨、祥云山水、书法标题 | ~120 | 🟡 部分 | [07](./examples/07-red-gold-oriental.md) |
-| 8 | 蒸汽波 VHS | 粉青撞色、CRT 扫描线、磁带噪点 | ~96 | 🟡 部分 | [08](./examples/08-vaporwave-vhs.md) |
-
-> 🟡 部分 = 风格可做，但生肖、水墨实物、石膏像等具象元素需要自备参考图，不交给模型凭空生成。写实真人、公众人物和可识别 IP 不在适用范围内。
+| # | 风格 | 视觉关键词 | 参考 BPM | 提示词 |
+| --- | --- | --- | --- | --- |
+| 1 | 奢华黑金粒子 | 香槟金、晶体碎片、金属汇聚 | ~155 | [01](./examples/01-luxury-gold-particles.md) |
+| 2 | 赛博故障 VJ | RGB 色差、故障切片、HUD 隧道 | ~120 | [02](./examples/02-cyber-glitch-vj.md) |
+| 3 | 霓虹合成器浪潮 | 紫粉青、网格地平线、synthwave | ~110 | [03](./examples/03-synthwave-neon.md) |
+| 4 | 科技商务蓝 HUD | 蓝白光线、点线网络、数据圆环 | ~124 | [04](./examples/04-tech-hud-blue.md) |
+| 5 | 极简动力学字 | 单色背景、大字块、硬切排版 | ~128 | [05](./examples/05-minimal-kinetic-type.md) |
+| 6 | 三维液态铬 | 液态金属、全息反射、拉丝镜面 | ~100 | [06](./examples/06-liquid-chrome-logo.md) |
+| 7 | 红金国风 | 鎏金水墨、祥云山水、书法标题 | ~120 | [07](./examples/07-red-gold-oriental.md) |
+| 8 | 蒸汽波 VHS | 粉青撞色、CRT 扫描线、磁带噪点 | ~96 | [08](./examples/08-vaporwave-vhs.md) |
 
 ## 🧭 运行流程
 
@@ -94,7 +90,7 @@ flowchart LR
 
 次要项可以不答，按默认值补齐：
 
-- **落版文字**（必填）：`SHOW OPEN`、品牌名或活动名；全大写英文的成字效果最稳定。
+- **落版文字**（必填）：`SHOW OPEN`、品牌名或活动名。
 - **时长与画幅**：3–15 秒，默认 10 秒；16:9 用于 LED 和横版画面，9:16 用于短视频。
 - **播放场景**：舞台 LED 大屏、发布会、手机预览或直播，决定清晰度和频闪策略。
 - **风格与配色**：八套风格可选；不确定时通过几个选择题收敛方向。
@@ -124,7 +120,6 @@ flowchart LR
 
 - 技能本身不含视频模型，画面质量取决于所用的第三方视频生成平台及其账号额度。
 - 量化自检依赖本机 `ffmpeg`、Python 3、numpy 和 Pillow。
-- 国风等风格的具象元素需要用户提供参考图，模型不凭空生成生肖、人物或实物。
 - 写实真人、公众人物、可识别 IP 和带商标的内容不在适用范围内。
 - 代码渲染路径适用于图形化、排版类画面，不适合写实影像。
 
@@ -157,7 +152,7 @@ mkdir -p .claude/skills && cp -r skills/show-open-slam .claude/skills/
 │   └── references/               # 参考文档
 ├── examples/                     # 八套风格的可复制提示词
 ├── assets/
-│   ├── images/                   # 风格图、封面帧与预览动图
+│   ├── images/                   # 封面帧与预览动图
 │   └── videos/                   # 样片 MP4（含配乐）
 ├── LICENSE
 ├── README.md                     # 中文
