@@ -1,0 +1,23 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Local exports
+*.wav
+out/
+dist/
+
+# Keep curated showcase videos checked in
+!assets/videos/
+!assets/videos/*.mp4
