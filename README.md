@@ -13,6 +13,8 @@
 
 [English](./README.en.md) · 简体中文
 
+![四条样片静音循环预览](./assets/images/demo.gif)
+
 </div>
 
 **目录**：[简介](#-简介) · [Demo](#-demo) · [特点](#-特点) · [风格](#-风格) · [运行流程](#-运行流程) · [限制](#-限制) · [安装](#-安装) · [提示词示例](#-提示词示例) · [仓库结构](#-仓库结构) · [许可证](#-许可证)
@@ -155,7 +157,7 @@ mkdir -p .claude/skills && cp -r skills/show-open-slam .claude/skills/
 │   └── references/               # 参考文档
 ├── examples/                     # 八套风格的可复制提示词
 ├── assets/
-│   ├── images/                   # 风格图与封面帧
+│   ├── images/                   # 风格图、封面帧与预览动图
 │   └── videos/                   # 样片 MP4（含配乐）
 ├── LICENSE
 ├── README.md                     # 中文

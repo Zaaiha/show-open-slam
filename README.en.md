@@ -13,6 +13,8 @@
 
 简体中文 · [English](./README.en.md)
 
+![Silent looping preview of the four sample clips](./assets/images/demo.gif)
+
 </div>
 
 **Contents**: [What it is](#-what-it-is) · [Demo](#-demo) · [Features](#-features) · [Styles](#-styles) · [How a run works](#-how-a-run-works) · [Limits](#-limits) · [Install](#-install) · [Prompt examples](#-prompt-examples) · [Repository layout](#-repository-layout) · [License](#-license)
@@ -155,7 +157,7 @@ For clients without a skill mechanism, paste [`SKILL.md`](./skills/show-open-sla
 │   └── references/               # Reference documents
 ├── examples/                     # Copy-ready prompts for eight styles
 ├── assets/
-│   ├── images/                   # Style map and cover frames
+│   ├── images/                   # Style map, cover frames and preview gif
 │   └── videos/                   # Sample MP4 clips with audio
 ├── LICENSE
 ├── README.md                     # Chinese
