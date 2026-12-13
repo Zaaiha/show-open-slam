@@ -4,7 +4,12 @@
 
 ### A beat-grid driven Agent Skill for AI title-opener videos
 
+[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-SKILL.md-1f2937?style=flat-square)](https://github.com/anthropics/skills)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10b981?style=flat-square)](./LICENSE)
+[![Platform](https://img.shields.io/badge/platform-AI%20agnostic-0969da?style=flat-square)](#-install)
+[![Styles](https://img.shields.io/badge/styles-8-f72585?style=flat-square)](./examples)
+[![Beat Grid](https://img.shields.io/badge/beat%20grid-60~155%20BPM-06b6d4?style=flat-square)](./skills/show-open-slam/references/beat-grid-sync.md)
+[![Output](https://img.shields.io/badge/output-16%3A9%20%7C%209%3A16%20%7C%204K-8338ec?style=flat-square)]()
 
 简体中文 · [English](./README.en.md)
 
@@ -14,63 +19,60 @@
 
 The GIF above is a silent loop. The full clips in the Demo section below include audio and play inline on this page (the player starts muted — click the volume button to hear the sound).
 
+**Contents**: [What it is](#-what-it-is) · [Demo](#-demo) · [Features](#-features) · [Styles](#-styles) · [How a run works](#-how-a-run-works) · [Install](#-install) · [Prompt examples](#-prompt-examples) · [Repository layout](#-repository-layout) · [License](#-license)
+
 ## 🧩 What it is
 
 SHOW OPEN SLAM is an Agent Skill for producing 3–15 second title-opener clips for corporate events, product launches, LED stage screens, electronic music shows, and short-video intros.
 
-The workflow starts from a BPM beat grid, then plans shots, transitions, and music so that every cut, flash, and the final title land on the beat. Two generation paths are supported: a visual video-model path with first/last-frame reference images, and a code-render path (HTML/Canvas) where typography and timing are fully deterministic. Delivery is checked with ffmpeg and numpy rather than eyeballing.
+The workflow starts from a BPM beat grid, then plans shots, transitions, and music so that every cut, flash, and the final title land on the beat. Two generation paths are supported: a visual video-model path with first/last-frame reference images, and a code-render path (HTML/Canvas) where typography and timing are fully deterministic.
 
 ## 🎬 Demo
 
-All six clips below play inline in this README. A repository MP4 download link is provided under each player.
+Four representative clips, all playing inline in this README. A repository MP4 download link sits under each player.
 
-**1. Cyber glitch VJ (visual-model path)**
+<table>
+<tr>
+<td width="50%" valign="top">
 
-1080p · 10s · 120 BPM ｜ Five-segment edit with a two-line end title
+<video src="https://github.com/user-attachments/assets/d0f409b1-2f60-42b1-a3e7-f3de0478b17c" controls="controls" muted="muted" width="100%"></video>
 
-https://github.com/user-attachments/assets/16dcbc49-36b3-494d-b8da-f06536d8df83
+<br />
+<b>Text-to-video cyber cut</b><br />
+<small>720p · 10s ｜ Holographic profile portrait and neon ring tunnels, pure text-to-video · <a href="./assets/videos/doubao-cyber-glitch-10s.mp4">⬇️ MP4</a></small>
 
-[⬇️ Download MP4](./assets/videos/gemini-neon-visual-10s.mp4)
+</td>
+<td width="50%" valign="top">
 
-**2. Text-to-video cyber cut**
+<video src="https://github.com/user-attachments/assets/c7c22a64-6fc3-49a2-b025-c768c43fab6f" controls="controls" muted="muted" width="100%"></video>
 
-720p · 10s ｜ Holographic profile portrait and neon ring tunnels, pure text-to-video
+<br />
+<b>Gold dust particles</b><br />
+<small>720p · 12s ｜ Black-and-gold dust particles converging into the title · <a href="./assets/videos/doubao-gold-dust-12s.mp4">⬇️ MP4</a></small>
 
-https://github.com/user-attachments/assets/d0f409b1-2f60-42b1-a3e7-f3de0478b17c
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 
-[⬇️ Download MP4](./assets/videos/doubao-cyber-glitch-10s.mp4)
+<video src="https://github.com/user-attachments/assets/c8c707aa-79ab-4a65-b6af-03162e60bccd" controls="controls" muted="muted" width="100%"></video>
 
-**3. Gold dust particles**
+<br />
+<b>Oriental ink wash</b><br />
+<small>720p · 15s ｜ Line-art zodiac animal, koi and auspicious clouds, slow-paced cut · <a href="./assets/videos/doubao-oriental-ink-15s.mp4">⬇️ MP4</a></small>
 
-720p · 12s ｜ Black-and-gold dust particles converging into the title
+</td>
+<td width="50%" valign="top">
 
-https://github.com/user-attachments/assets/c7c22a64-6fc3-49a2-b025-c768c43fab6f
+<video src="https://github.com/user-attachments/assets/af2981b2-effe-4f07-bde2-5b0618088c8b" controls="controls" muted="muted" width="100%"></video>
 
-[⬇️ Download MP4](./assets/videos/doubao-gold-dust-12s.mp4)
+<br />
+<b>Code-rendered kinetic type</b><br />
+<small>1080p · 10s · 128 BPM ｜ Swiss-style kinetic typography with zero text errors · <a href="./assets/videos/code-swiss-kinetic-10s.mp4">⬇️ MP4</a></small>
 
-**4. Oriental ink wash**
-
-720p · 15s ｜ Line-art zodiac animal, koi and auspicious clouds, slow-paced cut
-
-https://github.com/user-attachments/assets/c8c707aa-79ab-4a65-b6af-03162e60bccd
-
-[⬇️ Download MP4](./assets/videos/doubao-oriental-ink-15s.mp4)
-
-**5. Candy bubbles**
-
-720p · 8s ｜ Macro soap bubbles and dot-filled typography
-
-https://github.com/user-attachments/assets/3bb1199f-ee57-47b4-9207-e2adb78b46ca
-
-[⬇️ Download MP4](./assets/videos/doubao-candy-bubbles-8s.mp4)
-
-**6. Code-rendered kinetic type (code path)**
-
-1080p · 10s · 128 BPM ｜ Swiss-style kinetic typography with zero text errors
-
-https://github.com/user-attachments/assets/af2981b2-effe-4f07-bde2-5b0618088c8b
-
-[⬇️ Download MP4](./assets/videos/code-swiss-kinetic-10s.mp4)
+</td>
+</tr>
+</table>
 
 Every clip keeps the screen free of text, numbers, and watermarks until the end title, which is always an upright two-line `SHOW OPEN`.
 
@@ -78,7 +80,7 @@ Every clip keeps the screen free of text, numbers, and watermarks until the end 
 
 - **Beat grid**: cuts are planned against beat length (60/BPM); visual accents land on full or half beats.
 - **Typography control**: the title comes from a reference image or code rendering, never straight from a video model. No text before the end title; letter-by-letter spelling checks.
-- **Quantified checks**: ffmpeg and numpy measure beat alignment, timing error, grid recall, and loudness. A failing check sends the clip back for revision, up to three rounds.
+- **Quantified checks**: before delivery, ffmpeg and numpy measure cut alignment, timing error, loudness, and flashing instead of relying on eyeballing. A failing check sends the clip back for revision, up to three rounds.
 - **Flash safety**: no more than 3 full-screen white flashes in any 3-second window, each lasting at most 3 frames — suitable for LED walls and live broadcast.
 - **Separate audio mix**: layered instrumental electronic music with drums quantized to half beats; the title's first frame aligns with the musical downbeat.
 - **Two generation paths**: the visual-model path favors cinematic look, while the code path guarantees typography accuracy and millisecond-level timing.
@@ -131,20 +133,7 @@ The skill does not generate any video up front. It aligns on a set of parameters
 - The final file is an MP4 (30 fps constant frame rate, yuv420p, faststart with `moov` first for instant playback on web and LED walls), with a layered, instrumental electronic score.
 - If you only need copy assets, you can ask for paste-ready prompts, the two anchor images, or parameterized code instructions for a motion-graphics agent.
 - After delivery, any element can be changed in one sentence: title text, pacing, palette, visual elements, aspect ratio, duration, or type treatment. Only the parts you name are changed; everything else carries over.
-- Clips that fail the quantitative checks are sent back for revision, up to three rounds. Flash-safety rules apply unchanged in every version.
-
-## 📊 Quantitative acceptance criteria
-
-| Metric | Pass threshold | How it is measured |
-| --- | --- | --- |
-| Visual accent hit rate (±1 frame) | ≥ 70% | Frame differencing and luminance jumps mapped onto the beat grid |
-| Median timing error | ≤ 1 frame (33 ms at 30 fps) | Distance from each accent to the nearest grid line |
-| Grid recall in the climax section | 100% | Every grid beat needs a perceptible visual accent |
-| Loudness curve | Non-decreasing overall, peaking at the title section | Windowed RMS analysis |
-| Peak safety | Peak ≤ 0.97, no clipping, no vocals | Waveform peak detection |
-| Container specs | 30 fps CFR, exact frame count for duration, yuv420p, faststart (`moov` first) | ffprobe |
-
-The two 10-second samples in this repo reach 95.7% hit rate on the visual path (median error 0.5 frame) and 100% (42/42 accents) on the code path.
+- Flash-safety rules apply unchanged in every version.
 
 ## 📦 Install
 
@@ -178,7 +167,7 @@ You do not need to specify every parameter up front — anything missing is fill
 ├── examples/                     # Copy-ready prompts for eight styles
 ├── assets/
 │   ├── images/                   # Demo GIF, posters, style map
-│   └── videos/                   # Six sample clips (MP4 with audio)
+│   └── videos/                   # Sample MP4 clips with audio
 ├── LICENSE
 ├── README.md                     # Chinese
 └── README.en.md                  # English

@@ -2,9 +2,14 @@
 
 # 🎬 SHOW OPEN SLAM
 
-### 节拍网格驱动的 AI 开场视频生成技能
+### 节拍网格驱动的 AI 开场视频生成技能 · Beat-Grid Title Opener Agent Skill
 
+[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-SKILL.md-1f2937?style=flat-square)](https://github.com/anthropics/skills)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10b981?style=flat-square)](./LICENSE)
+[![Platform](https://img.shields.io/badge/platform-AI%20agnostic-0969da?style=flat-square)](#-安装)
+[![Styles](https://img.shields.io/badge/styles-8-f72585?style=flat-square)](./examples)
+[![Beat Grid](https://img.shields.io/badge/beat%20grid-60~155%20BPM-06b6d4?style=flat-square)](./skills/show-open-slam/references/beat-grid-sync.md)
+[![Output](https://img.shields.io/badge/output-16%3A9%20%7C%209%3A16%20%7C%204K-8338ec?style=flat-square)]()
 
 [English](./README.en.md) · 简体中文
 
@@ -14,63 +19,60 @@
 
 上方 GIF 为静音循环预览。下方 Demo 中的完整视频带有配乐，可直接在页面内播放（播放器默认静音，点一下音量按钮即可听到声音）。
 
+**目录**：[简介](#-简介) · [Demo](#-demo) · [特点](#-特点) · [风格](#-风格) · [使用流程](#-使用流程) · [安装](#-安装) · [提示词示例](#-提示词示例) · [仓库结构](#-仓库结构) · [许可证](#-许可证)
+
 ## 🧩 简介
 
 SHOW OPEN SLAM 是一个遵循 Agent Skills 规范的视频创作技能，用于生成 3–15 秒的舞台开场短片，适用场景包括企业活动、品牌发布、展会 LED 大屏、电音演出和短视频片头。
 
-技能先确定 BPM 节拍网格，再安排镜头、转场和音乐，让画面切换、闪光和结尾标题对齐到拍点。它支持两条生成路径：视觉视频模型（配合首尾帧参考图）和代码渲染（基于 HTML/Canvas，文字与时序完全可控）。交付前用 ffmpeg 和 numpy 做量化检查，不依赖主观判断。
+技能先确定 BPM 节拍网格，再安排镜头、转场和音乐，让画面切换、闪光和结尾标题对齐到拍点。它支持两条生成路径：视觉视频模型（配合首尾帧参考图）和代码渲染（基于 HTML/Canvas，文字与时序完全可控）。
 
 ## 🎬 Demo
 
-下面六条样片均可在 README 内直接播放，每条下方另附仓库内的 MP4 下载链接。
+四条代表样片，均可在 README 内直接播放；每个播放器下方有仓库内的 MP4 下载链接。
 
-**1. 赛博故障 VJ（视觉模型路径）**
+<table>
+<tr>
+<td width="50%" valign="top">
 
-1080p · 10s · 120 BPM ｜ 五段素材剪辑，结尾两行标题
+<video src="https://github.com/user-attachments/assets/d0f409b1-2f60-42b1-a3e7-f3de0478b17c" controls="controls" muted="muted" width="100%"></video>
 
-https://github.com/user-attachments/assets/16dcbc49-36b3-494d-b8da-f06536d8df83
+<br />
+<b>赛博故障纯文生版</b><br />
+<small>720p · 10s ｜ 全息侧脸与霓虹环隧，纯文本提示生成 · <a href="./assets/videos/doubao-cyber-glitch-10s.mp4">⬇️ MP4</a></small>
 
-[⬇️ 下载 MP4](./assets/videos/gemini-neon-visual-10s.mp4)
+</td>
+<td width="50%" valign="top">
 
-**2. 赛博故障纯文生版**
+<video src="https://github.com/user-attachments/assets/c7c22a64-6fc3-49a2-b025-c768c43fab6f" controls="controls" muted="muted" width="100%"></video>
 
-720p · 10s ｜ 全息侧脸与霓虹环隧，纯文本提示生成
+<br />
+<b>鎏金粒子</b><br />
+<small>720p · 12s ｜ 黑金尘埃粒子汇聚成标题 · <a href="./assets/videos/doubao-gold-dust-12s.mp4">⬇️ MP4</a></small>
 
-https://github.com/user-attachments/assets/d0f409b1-2f60-42b1-a3e7-f3de0478b17c
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 
-[⬇️ 下载 MP4](./assets/videos/doubao-cyber-glitch-10s.mp4)
+<video src="https://github.com/user-attachments/assets/c8c707aa-79ab-4a65-b6af-03162e60bccd" controls="controls" muted="muted" width="100%"></video>
 
-**3. 鎏金粒子**
+<br />
+<b>国风水墨</b><br />
+<small>720p · 15s ｜ 白描瑞兽、锦鲤祥云，慢节奏版本 · <a href="./assets/videos/doubao-oriental-ink-15s.mp4">⬇️ MP4</a></small>
 
-720p · 12s ｜ 黑金尘埃粒子汇聚成标题
+</td>
+<td width="50%" valign="top">
 
-https://github.com/user-attachments/assets/c7c22a64-6fc3-49a2-b025-c768c43fab6f
+<video src="https://github.com/user-attachments/assets/af2981b2-effe-4f07-bde2-5b0618088c8b" controls="controls" muted="muted" width="100%"></video>
 
-[⬇️ 下载 MP4](./assets/videos/doubao-gold-dust-12s.mp4)
+<br />
+<b>代码渲染动力学字</b><br />
+<small>1080p · 10s · 128 BPM ｜ 瑞士国际主义排版，文字零误差 · <a href="./assets/videos/code-swiss-kinetic-10s.mp4">⬇️ MP4</a></small>
 
-**4. 国风水墨**
-
-720p · 15s ｜ 白描瑞兽、锦鲤祥云，慢节奏版本
-
-https://github.com/user-attachments/assets/c8c707aa-79ab-4a65-b6af-03162e60bccd
-
-[⬇️ 下载 MP4](./assets/videos/doubao-oriental-ink-15s.mp4)
-
-**5. 糖果泡泡**
-
-720p · 8s ｜ 泡泡微距与波点填充字
-
-https://github.com/user-attachments/assets/3bb1199f-ee57-47b4-9207-e2adb78b46ca
-
-[⬇️ 下载 MP4](./assets/videos/doubao-candy-bubbles-8s.mp4)
-
-**6. 代码渲染动力学字（代码路径）**
-
-1080p · 10s · 128 BPM ｜ 瑞士国际主义排版，文字零误差
-
-https://github.com/user-attachments/assets/af2981b2-effe-4f07-bde2-5b0618088c8b
-
-[⬇️ 下载 MP4](./assets/videos/code-swiss-kinetic-10s.mp4)
+</td>
+</tr>
+</table>
 
 所有样片在标题出现前不含任何文字、数字或水印，结尾统一为正立两行 `SHOW OPEN`。
 
@@ -78,7 +80,7 @@ https://github.com/user-attachments/assets/af2981b2-effe-4f07-bde2-5b0618088c8b
 
 - **节拍网格**：以拍长（60/BPM）为时间单位安排切点，视觉重音对齐整拍或半拍。
 - **文字控制**：标题帧通过参考图或代码渲染生成，不直接交给视频模型；落版前保持无文字，标题逐字母核对。
-- **量化检查**：用 ffmpeg 和 numpy 统计落格率、时间误差、网格召回率和响度曲线，检查不通过则修改，最多三轮。
+- **量化检查**：交付前用 ffmpeg 和 numpy 统计切点落格、时间误差、响度曲线和频闪，不依赖肉眼判断；检查不通过会返工，最多三轮。
 - **频闪限制**：任意 3 秒窗口内全屏白闪不超过 3 次、单次不超过 3 帧，适配 LED 大屏和直播场景。
 - **独立配乐**：分层合成无人声电子乐，鼓点量化到半拍，标题首帧与音乐重拍对齐。
 - **两条生成路径**：视觉模型路径侧重画面质感，代码路径保证文字零误差和毫秒级时序。
@@ -131,20 +133,7 @@ https://github.com/user-attachments/assets/af2981b2-effe-4f07-bde2-5b0618088c8b
 - 成片为 MP4（30fps 恒定帧率、yuv420p、moov 前置，便于网页和大屏即时起播），配有分层合成的无人声电子乐。
 - 如果只想要文案素材，也可以只要可粘贴的提示词、首尾帧锚点图，或交给动效工作室的代码工程指令。
 - 交付后随时可以用一句话调整：改落版文字、改节奏快慢、换配色、增减视觉元素、切换画幅或片长、改字体质感，技能会只改你点名的部分、其余沿用。
-- 量化检查不通过的片子会返工，最多三轮；频闪安全规则在任何版本中都保持不变。
-
-## 📊 量化检查指标
-
-| 指标 | 通过标准 | 检查方式 |
-| --- | --- | --- |
-| 视觉重音落格率（±1 帧） | ≥ 70% | 帧间差与亮度跳变识别重音，对照节拍网格统计 |
-| 落点时间误差中位数 | ≤ 1 帧（30fps 下为 33ms） | 计算每个重音到最近网格线的距离 |
-| 高潮段网格召回率 | 100% | 每个网格拍点需有可感知的画面重音 |
-| 响度曲线 | 整体不递减，标题段为全片最高 | 音频分窗 RMS 统计 |
-| 峰值安全 | 峰值 ≤ 0.97，无削波、无人声 | 波形峰值检测 |
-| 规格 | 30fps CFR、帧数与时长精确对应、yuv420p、moov 前置 | ffprobe 核验 |
-
-仓库中的两条 10 秒样片分别达到 95.7%（视觉路径，中位误差 0.5 帧）和 100%（代码路径，42/42 落格点命中）。
+- 频闪安全规则在任何版本中都保持不变。
 
 ## 📦 安装
 
@@ -178,7 +167,7 @@ mkdir -p .claude/skills && cp -r skills/show-open-slam .claude/skills/
 ├── examples/                     # 八套风格的可复制提示词
 ├── assets/
 │   ├── images/                   # 演示 GIF、封面与风格图
-│   └── videos/                   # 六条样片（MP4，含配乐）
+│   └── videos/                   # 样片 MP4（含配乐）
 ├── LICENSE
 ├── README.md                     # 中文
 └── README.en.md                  # English
