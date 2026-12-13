@@ -13,11 +13,9 @@
 
 [English](./README.en.md) · 简体中文
 
-![六条样片联展](./assets/images/demo.gif)
-
 </div>
 
-上方 GIF 为静音循环预览。下方 Demo 中的完整视频带有配乐，可直接在页面内播放（播放器默认静音，点一下音量按钮即可听到声音）。
+下方 Demo 中的完整视频带有配乐，可直接在页面内播放（播放器默认静音，点一下音量按钮即可听到声音）。
 
 **目录**：[简介](#-简介) · [Demo](#-demo) · [特点](#-特点) · [风格](#-风格) · [使用流程](#-使用流程) · [安装](#-安装) · [提示词示例](#-提示词示例) · [仓库结构](#-仓库结构) · [许可证](#-许可证)
 
@@ -31,48 +29,12 @@ SHOW OPEN SLAM 是一个遵循 Agent Skills 规范的视频创作技能，用于
 
 四条代表样片，均可在 README 内直接播放；每个播放器下方有仓库内的 MP4 下载链接。
 
-<table>
-<tr>
-<td width="50%" valign="top">
-
-<video src="https://github.com/user-attachments/assets/d0f409b1-2f60-42b1-a3e7-f3de0478b17c" controls="controls" muted="muted" width="100%"></video>
-
-<br />
-<b>赛博故障纯文生版</b><br />
-<small>720p · 10s ｜ 全息侧脸与霓虹环隧，纯文本提示生成 · <a href="./assets/videos/doubao-cyber-glitch-10s.mp4">⬇️ MP4</a></small>
-
-</td>
-<td width="50%" valign="top">
-
-<video src="https://github.com/user-attachments/assets/c7c22a64-6fc3-49a2-b025-c768c43fab6f" controls="controls" muted="muted" width="100%"></video>
-
-<br />
-<b>鎏金粒子</b><br />
-<small>720p · 12s ｜ 黑金尘埃粒子汇聚成标题 · <a href="./assets/videos/doubao-gold-dust-12s.mp4">⬇️ MP4</a></small>
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-<video src="https://github.com/user-attachments/assets/c8c707aa-79ab-4a65-b6af-03162e60bccd" controls="controls" muted="muted" width="100%"></video>
-
-<br />
-<b>国风水墨</b><br />
-<small>720p · 15s ｜ 白描瑞兽、锦鲤祥云，慢节奏版本 · <a href="./assets/videos/doubao-oriental-ink-15s.mp4">⬇️ MP4</a></small>
-
-</td>
-<td width="50%" valign="top">
-
-<video src="https://github.com/user-attachments/assets/af2981b2-effe-4f07-bde2-5b0618088c8b" controls="controls" muted="muted" width="100%"></video>
-
-<br />
-<b>代码渲染动力学字</b><br />
-<small>1080p · 10s · 128 BPM ｜ 瑞士国际主义排版，文字零误差 · <a href="./assets/videos/code-swiss-kinetic-10s.mp4">⬇️ MP4</a></small>
-
-</td>
-</tr>
-</table>
+|   |   |
+|---|---|
+| https://github.com/user-attachments/assets/d0f409b1-2f60-42b1-a3e7-f3de0478b17c | https://github.com/user-attachments/assets/c7c22a64-6fc3-49a2-b025-c768c43fab6f |
+| <b>赛博故障纯文生版</b><br><small>720p · 10s ｜ 全息侧脸与霓虹环隧，纯文本提示生成 · <a href="./assets/videos/doubao-cyber-glitch-10s.mp4">⬇️ MP4</a></small> | <b>鎏金粒子</b><br><small>720p · 12s ｜ 黑金尘埃粒子汇聚成标题 · <a href="./assets/videos/doubao-gold-dust-12s.mp4">⬇️ MP4</a></small> |
+| https://github.com/user-attachments/assets/c8c707aa-79ab-4a65-b6af-03162e60bccd | https://github.com/user-attachments/assets/af2981b2-effe-4f07-bde2-5b0618088c8b |
+| <b>国风水墨</b><br><small>720p · 15s ｜ 白描瑞兽、锦鲤祥云，慢节奏版本 · <a href="./assets/videos/doubao-oriental-ink-15s.mp4">⬇️ MP4</a></small> | <b>代码渲染动力学字</b><br><small>1080p · 10s · 128 BPM ｜ 瑞士国际主义排版，文字零误差 · <a href="./assets/videos/code-swiss-kinetic-10s.mp4">⬇️ MP4</a></small> |
 
 所有样片在标题出现前不含任何文字、数字或水印，结尾统一为正立两行 `SHOW OPEN`。
 
@@ -166,7 +128,7 @@ mkdir -p .claude/skills && cp -r skills/show-open-slam .claude/skills/
 │   └── references/               # 7 篇参考文档
 ├── examples/                     # 八套风格的可复制提示词
 ├── assets/
-│   ├── images/                   # 演示 GIF、封面与风格图
+│   ├── images/                   # 封面与风格图
 │   └── videos/                   # 样片 MP4（含配乐）
 ├── LICENSE
 ├── README.md                     # 中文

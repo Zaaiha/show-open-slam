@@ -13,11 +13,9 @@
 
 简体中文 · [English](./README.en.md)
 
-![Showcase montage](./assets/images/demo.gif)
-
 </div>
 
-The GIF above is a silent loop. The full clips in the Demo section below include audio and play inline on this page (the player starts muted — click the volume button to hear the sound).
+The clips in the Demo section below include audio and play inline on this page (the player starts muted — click the volume button to hear the sound).
 
 **Contents**: [What it is](#-what-it-is) · [Demo](#-demo) · [Features](#-features) · [Styles](#-styles) · [How a run works](#-how-a-run-works) · [Install](#-install) · [Prompt examples](#-prompt-examples) · [Repository layout](#-repository-layout) · [License](#-license)
 
@@ -31,48 +29,12 @@ The workflow starts from a BPM beat grid, then plans shots, transitions, and mus
 
 Four representative clips, all playing inline in this README. A repository MP4 download link sits under each player.
 
-<table>
-<tr>
-<td width="50%" valign="top">
-
-<video src="https://github.com/user-attachments/assets/d0f409b1-2f60-42b1-a3e7-f3de0478b17c" controls="controls" muted="muted" width="100%"></video>
-
-<br />
-<b>Text-to-video cyber cut</b><br />
-<small>720p · 10s ｜ Holographic profile portrait and neon ring tunnels, pure text-to-video · <a href="./assets/videos/doubao-cyber-glitch-10s.mp4">⬇️ MP4</a></small>
-
-</td>
-<td width="50%" valign="top">
-
-<video src="https://github.com/user-attachments/assets/c7c22a64-6fc3-49a2-b025-c768c43fab6f" controls="controls" muted="muted" width="100%"></video>
-
-<br />
-<b>Gold dust particles</b><br />
-<small>720p · 12s ｜ Black-and-gold dust particles converging into the title · <a href="./assets/videos/doubao-gold-dust-12s.mp4">⬇️ MP4</a></small>
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-<video src="https://github.com/user-attachments/assets/c8c707aa-79ab-4a65-b6af-03162e60bccd" controls="controls" muted="muted" width="100%"></video>
-
-<br />
-<b>Oriental ink wash</b><br />
-<small>720p · 15s ｜ Line-art zodiac animal, koi and auspicious clouds, slow-paced cut · <a href="./assets/videos/doubao-oriental-ink-15s.mp4">⬇️ MP4</a></small>
-
-</td>
-<td width="50%" valign="top">
-
-<video src="https://github.com/user-attachments/assets/af2981b2-effe-4f07-bde2-5b0618088c8b" controls="controls" muted="muted" width="100%"></video>
-
-<br />
-<b>Code-rendered kinetic type</b><br />
-<small>1080p · 10s · 128 BPM ｜ Swiss-style kinetic typography with zero text errors · <a href="./assets/videos/code-swiss-kinetic-10s.mp4">⬇️ MP4</a></small>
-
-</td>
-</tr>
-</table>
+|   |   |
+|---|---|
+| https://github.com/user-attachments/assets/d0f409b1-2f60-42b1-a3e7-f3de0478b17c | https://github.com/user-attachments/assets/c7c22a64-6fc3-49a2-b025-c768c43fab6f |
+| <b>Text-to-video cyber cut</b><br><small>720p · 10s ｜ Holographic profile portrait and neon ring tunnels, pure text-to-video · <a href="./assets/videos/doubao-cyber-glitch-10s.mp4">⬇️ MP4</a></small> | <b>Gold dust particles</b><br><small>720p · 12s ｜ Black-and-gold dust particles converging into the title · <a href="./assets/videos/doubao-gold-dust-12s.mp4">⬇️ MP4</a></small> |
+| https://github.com/user-attachments/assets/c8c707aa-79ab-4a65-b6af-03162e60bccd | https://github.com/user-attachments/assets/af2981b2-effe-4f07-bde2-5b0618088c8b |
+| <b>Oriental ink wash</b><br><small>720p · 15s ｜ Line-art zodiac animal, koi and auspicious clouds, slow-paced cut · <a href="./assets/videos/doubao-oriental-ink-15s.mp4">⬇️ MP4</a></small> | <b>Code-rendered kinetic type</b><br><small>1080p · 10s · 128 BPM ｜ Swiss-style kinetic typography with zero text errors · <a href="./assets/videos/code-swiss-kinetic-10s.mp4">⬇️ MP4</a></small> |
 
 Every clip keeps the screen free of text, numbers, and watermarks until the end title, which is always an upright two-line `SHOW OPEN`.
 
@@ -166,7 +128,7 @@ You do not need to specify every parameter up front — anything missing is fill
 │   └── references/               # 7 reference documents
 ├── examples/                     # Copy-ready prompts for eight styles
 ├── assets/
-│   ├── images/                   # Demo GIF, posters, style map
+│   ├── images/                   # Posters, style map
 │   └── videos/                   # Sample MP4 clips with audio
 ├── LICENSE
 ├── README.md                     # Chinese
