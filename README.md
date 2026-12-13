@@ -25,7 +25,7 @@
 
 SHOW OPEN SLAM 是一个遵循 Agent Skills 规范的视频创作技能，产出 3–15 秒的舞台开场短片，覆盖企业活动、品牌发布、展会 LED 大屏、电音演出和短视频片头。
 
-技能以 BPM 节拍网格为时间基准安排镜头、转场和配乐，切点、闪光与结尾标题对齐到拍点。生成路径有两条：视觉视频模型（配合首尾帧参考图）和代码渲染（HTML/Canvas，文字与时序完全确定）。
+技能以 BPM 节拍网格为时间基准安排镜头、转场和配乐，切点、闪光与结尾标题对齐到拍点。生成路径有两条。视觉视频模型路径先匹配八套风格之一或按自定义方向定调，再调用图像模型生成无文字首帧与带标题尾帧两张参考图，图片确认后由视频模型以首尾帧为锚点生成画面。代码渲染路径把文字排版、动画时间轴和拍点调度写在同一份 HTML/Canvas 工程里，逐帧渲染输出 MP4。
 
 | 🎤 舞台演出 | 🏢 企业活动 | 📱 内容生产 |
 | --- | --- | --- |
@@ -35,16 +35,12 @@ SHOW OPEN SLAM 是一个遵循 Agent Skills 规范的视频创作技能，产出
 
 ## 🎬 Demo
 
-四条样片均可在页面内直接播放，仓库内保留同名 MP4 文件。
-
 |   |   |
 |---|---|
-| https://github.com/user-attachments/assets/4ff56e21-2427-4f8b-863a-61c2cc777903 | https://github.com/user-attachments/assets/2909176b-2a59-4029-9924-983d248a6e21 |
-| <b>1</b><br><small>1280×720 · 24fps · 10s · <a href="./assets/videos/doubao-cyber-glitch-10s.mp4">⬇️ MP4</a></small> | <b>2</b><br><small>1280×720 · 24fps · 12s · <a href="./assets/videos/doubao-gold-dust-12s.mp4">⬇️ MP4</a></small> |
-| https://github.com/user-attachments/assets/277d8c59-40da-4aa0-ae4f-6777a889ec8b | https://github.com/user-attachments/assets/33af957c-523e-4f7e-94a8-de8c39ed2e74 |
-| <b>3</b><br><small>1280×720 · 24fps · 15s · <a href="./assets/videos/doubao-oriental-ink-15s.mp4">⬇️ MP4</a></small> | <b>4</b><br><small>1920×1080 · 30fps · 10s · 128 BPM · <a href="./assets/videos/code-swiss-kinetic-10s.mp4">⬇️ MP4</a></small> |
-
-四条样片在标题出现前不含任何文字、数字或水印，结尾统一为正立两行 `SHOW OPEN`，均配有分层合成的无人声电子乐。
+| https://github.com/user-attachments/assets/aebfca03-5298-4f0d-96a5-0c24f7160366 | https://github.com/user-attachments/assets/bc0e9d3a-80d5-4dda-a35e-f0937aa15664 |
+| <b>赛博故障</b><br><small>1280×720 · 24fps · 10s · <a href="./assets/videos/1.mp4">⬇️ MP4</a></small> | <b>鎏金尘埃</b><br><small>1280×720 · 24fps · 12s · <a href="./assets/videos/2.mp4">⬇️ MP4</a></small> |
+| https://github.com/user-attachments/assets/130a4d5a-9b3d-47cf-8756-ce5bd0cb2593 | https://github.com/user-attachments/assets/a92eb94f-d650-4beb-b1f9-31c03fb6f316 |
+| <b>国风水墨</b><br><small>1280×720 · 24fps · 15s · <a href="./assets/videos/3.mp4">⬇️ MP4</a></small> | <b>代码律动</b><br><small>1920×1080 · 30fps · 10s · 128 BPM · <a href="./assets/videos/4.mp4">⬇️ MP4</a></small> |
 
 ## ✨ 特点
 
@@ -55,7 +51,7 @@ SHOW OPEN SLAM 是一个遵循 Agent Skills 规范的视频创作技能，产出
 | 📐 | 量化自检 | 交付前用 ffmpeg 和 numpy 测量切点落格、时间误差、响度和频闪；不通过则返工，最多三轮 |
 | ⚡ | 频闪限制 | 任意 3 秒窗口内全屏白闪不超过 3 次、单次不超过 3 帧，适配 LED 大屏与直播 |
 | 🎚️ | 独立配乐 | 分层合成无人声电子乐，鼓点量化到半拍，标题首帧与音乐重拍对齐 |
-| 🛣️ | 两条生成路径 | 视觉模型路径负责画面质感，代码路径负责文字零误差和毫秒级时序 |
+| 🛣️ | 两条生成路径 | 视觉模型路径先出参考图再生成画面；代码路径在 HTML/Canvas 工程里写定排版与时间轴，逐帧渲染成片 |
 | 🎨 | 八套风格模板 | 见 [`examples/`](./examples)，提示词可直接复制到各类视频生成平台 |
 
 ## 🎨 风格

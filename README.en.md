@@ -25,7 +25,7 @@
 
 SHOW OPEN SLAM is an Agent Skill for producing 3–15 second title-opener clips for corporate events, product launches, LED stage screens, electronic music shows, and short-video intros.
 
-The workflow uses a BPM beat grid as its timing reference: shots, transitions, and music are planned so that cuts, flashes, and the end title land on the beat. Two generation paths are supported — a visual video-model path with first/last-frame reference images, and a code-render path (HTML/Canvas) where typography and timing are fully deterministic.
+The workflow uses a BPM beat grid as its timing reference: shots, transitions, and music are planned so that cuts, flashes, and the end title land on the beat. Two generation paths are available. The visual-model path first matches one of the eight styles or a custom direction, then asks an image model for two anchor frames — a text-free first frame and a titled last frame. Once the frames are approved, a video model generates the clip from them. The code path keeps typography, the animation timeline, and beat scheduling in one HTML/Canvas project, rendered frame by frame into an MP4.
 
 | 🎤 Stage | 🏢 Corporate | 📱 Content |
 | --- | --- | --- |
@@ -35,16 +35,12 @@ The workflow uses a BPM beat grid as its timing reference: shots, transitions, a
 
 ## 🎬 Demo
 
-All four clips play inline on this page. The matching MP4 files are kept in the repository.
-
 |   |   |
 |---|---|
-| https://github.com/user-attachments/assets/4ff56e21-2427-4f8b-863a-61c2cc777903 | https://github.com/user-attachments/assets/2909176b-2a59-4029-9924-983d248a6e21 |
-| <b>1</b><br><small>1280×720 · 24fps · 10s · <a href="./assets/videos/doubao-cyber-glitch-10s.mp4">⬇️ MP4</a></small> | <b>2</b><br><small>1280×720 · 24fps · 12s · <a href="./assets/videos/doubao-gold-dust-12s.mp4">⬇️ MP4</a></small> |
-| https://github.com/user-attachments/assets/277d8c59-40da-4aa0-ae4f-6777a889ec8b | https://github.com/user-attachments/assets/33af957c-523e-4f7e-94a8-de8c39ed2e74 |
-| <b>3</b><br><small>1280×720 · 24fps · 15s · <a href="./assets/videos/doubao-oriental-ink-15s.mp4">⬇️ MP4</a></small> | <b>4</b><br><small>1920×1080 · 30fps · 10s · 128 BPM · <a href="./assets/videos/code-swiss-kinetic-10s.mp4">⬇️ MP4</a></small> |
-
-Every clip keeps the screen free of text, numbers, and watermarks until the end title — an upright two-line `SHOW OPEN`. Each ships with a layered, instrumental electronic score.
+| https://github.com/user-attachments/assets/aebfca03-5298-4f0d-96a5-0c24f7160366 | https://github.com/user-attachments/assets/bc0e9d3a-80d5-4dda-a35e-f0937aa15664 |
+| <b>Cyber glitch</b><br><small>1280×720 · 24fps · 10s · <a href="./assets/videos/1.mp4">⬇️ MP4</a></small> | <b>Gold dust</b><br><small>1280×720 · 24fps · 12s · <a href="./assets/videos/2.mp4">⬇️ MP4</a></small> |
+| https://github.com/user-attachments/assets/130a4d5a-9b3d-47cf-8756-ce5bd0cb2593 | https://github.com/user-attachments/assets/a92eb94f-d650-4beb-b1f9-31c03fb6f316 |
+| <b>Oriental ink</b><br><small>1280×720 · 24fps · 15s · <a href="./assets/videos/3.mp4">⬇️ MP4</a></small> | <b>Kinetic code</b><br><small>1920×1080 · 30fps · 10s · 128 BPM · <a href="./assets/videos/4.mp4">⬇️ MP4</a></small> |
 
 ## ✨ Features
 
@@ -55,7 +51,7 @@ Every clip keeps the screen free of text, numbers, and watermarks until the end 
 | 📐 | Measured self-check | Before delivery, ffmpeg and numpy measure cut alignment, timing error, loudness, and flashing; a failing check sends the clip back, up to three rounds |
 | ⚡ | Flash safety | No more than 3 full-screen white flashes per 3-second window, each at most 3 frames — suitable for LED walls and live broadcast |
 | 🎚️ | Separate audio mix | Layered instrumental electronics with drums quantized to half beats; the title's first frame aligns with the downbeat |
-| 🛣️ | Two generation paths | The visual-model path handles look and texture; the code path guarantees typography accuracy and millisecond timing |
+| 🛣️ | Two generation paths | The visual-model path produces anchor frames before the video clip; the code path authors layout and timeline in an HTML/Canvas project and renders frames into the final MP4 |
 | 🎨 | Eight style templates | Copy-ready prompts live in [`examples/`](./examples) and work with mainstream video generation platforms |
 
 ## 🎨 Styles
