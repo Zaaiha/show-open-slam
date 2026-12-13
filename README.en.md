@@ -15,85 +15,116 @@
 
 </div>
 
-**Contents**: [What it is](#-what-it-is) · [Demo](#-demo) · [Features](#-features) · [Styles](#-styles) · [How a run works](#-how-a-run-works) · [Install](#-install) · [Prompt examples](#-prompt-examples) · [Repository layout](#-repository-layout) · [License](#-license)
+**Contents**: [What it is](#-what-it-is) · [Demo](#-demo) · [Features](#-features) · [Styles](#-styles) · [How a run works](#-how-a-run-works) · [Limits](#-limits) · [Install](#-install) · [Prompt examples](#-prompt-examples) · [Repository layout](#-repository-layout) · [License](#-license)
+
+---
 
 ## 🧩 What it is
 
 SHOW OPEN SLAM is an Agent Skill for producing 3–15 second title-opener clips for corporate events, product launches, LED stage screens, electronic music shows, and short-video intros.
 
-The workflow starts from a BPM beat grid, then plans shots, transitions, and music so that every cut, flash, and the final title land on the beat. Two generation paths are supported: a visual video-model path with first/last-frame reference images, and a code-render path (HTML/Canvas) where typography and timing are fully deterministic.
+The workflow uses a BPM beat grid as its timing reference: shots, transitions, and music are planned so that cuts, flashes, and the end title land on the beat. Two generation paths are supported — a visual video-model path with first/last-frame reference images, and a code-render path (HTML/Canvas) where typography and timing are fully deterministic.
+
+| 🎤 Stage | 🏢 Corporate | 📱 Content |
+| --- | --- | --- |
+| Festival / club VJ opener | Year-end gala and awards | Short-video channel intro |
+| Esports team ident | Product launch reveal | Channel branding |
+| Countdown ceremony | Exhibition wall loop | Logo / title animation |
 
 ## 🎬 Demo
 
-Four representative clips, all playing inline in this README. A repository MP4 download link sits under each player.
+All four clips play inline on this page. The matching MP4 files are kept in the repository.
 
 |   |   |
 |---|---|
 | https://github.com/user-attachments/assets/d0f409b1-2f60-42b1-a3e7-f3de0478b17c | https://github.com/user-attachments/assets/c7c22a64-6fc3-49a2-b025-c768c43fab6f |
-| <b>Text-to-video cyber cut</b><br><small>720p · 10s ｜ Holographic profile portrait and neon ring tunnels, pure text-to-video · <a href="./assets/videos/doubao-cyber-glitch-10s.mp4">⬇️ MP4</a></small> | <b>Gold dust particles</b><br><small>720p · 12s ｜ Black-and-gold dust particles converging into the title · <a href="./assets/videos/doubao-gold-dust-12s.mp4">⬇️ MP4</a></small> |
+| <b>1</b><br><small>1280×720 · 24fps · 10s · <a href="./assets/videos/doubao-cyber-glitch-10s.mp4">⬇️ MP4</a></small> | <b>2</b><br><small>1280×720 · 24fps · 12s · <a href="./assets/videos/doubao-gold-dust-12s.mp4">⬇️ MP4</a></small> |
 | https://github.com/user-attachments/assets/c8c707aa-79ab-4a65-b6af-03162e60bccd | https://github.com/user-attachments/assets/af2981b2-effe-4f07-bde2-5b0618088c8b |
-| <b>Oriental ink wash</b><br><small>720p · 15s ｜ Line-art zodiac animal, koi and auspicious clouds, slow-paced cut · <a href="./assets/videos/doubao-oriental-ink-15s.mp4">⬇️ MP4</a></small> | <b>Code-rendered kinetic type</b><br><small>1080p · 10s · 128 BPM ｜ Swiss-style kinetic typography with zero text errors · <a href="./assets/videos/code-swiss-kinetic-10s.mp4">⬇️ MP4</a></small> |
+| <b>3</b><br><small>1280×720 · 24fps · 15s · <a href="./assets/videos/doubao-oriental-ink-15s.mp4">⬇️ MP4</a></small> | <b>4</b><br><small>1920×1080 · 30fps · 10s · 128 BPM · <a href="./assets/videos/code-swiss-kinetic-10s.mp4">⬇️ MP4</a></small> |
 
-Every clip keeps the screen free of text, numbers, and watermarks until the end title, which is always an upright two-line `SHOW OPEN`.
+Every clip keeps the screen free of text, numbers, and watermarks until the end title — an upright two-line `SHOW OPEN`. Each ships with a layered, instrumental electronic score.
 
 ## ✨ Features
 
-- **Beat grid**: cuts are planned against beat length (60/BPM); visual accents land on full or half beats.
-- **Typography control**: the title comes from a reference image or code rendering, never straight from a video model. No text before the end title; letter-by-letter spelling checks.
-- **Quantified checks**: before delivery, ffmpeg and numpy measure cut alignment, timing error, loudness, and flashing instead of relying on eyeballing. A failing check sends the clip back for revision, up to three rounds.
-- **Flash safety**: no more than 3 full-screen white flashes in any 3-second window, each lasting at most 3 frames — suitable for LED walls and live broadcast.
-- **Separate audio mix**: layered instrumental electronic music with drums quantized to half beats; the title's first frame aligns with the musical downbeat.
-- **Two generation paths**: the visual-model path favors cinematic look, while the code path guarantees typography accuracy and millisecond-level timing.
-- **Eight style templates**: ready-to-copy prompts live in [`examples/`](./examples) and work with any mainstream video generation platform.
+|   | Feature | What it does |
+| --- | --- | --- |
+| 🥁 | Beat grid | Cuts are planned against beat length (60/BPM); visual accents land on full or half beats |
+| 🔤 | Typography control | The title comes from a reference image or code rendering, never straight from a video model; no text before the end title, letter-by-letter spelling checks |
+| 📐 | Measured self-check | Before delivery, ffmpeg and numpy measure cut alignment, timing error, loudness, and flashing; a failing check sends the clip back, up to three rounds |
+| ⚡ | Flash safety | No more than 3 full-screen white flashes per 3-second window, each at most 3 frames — suitable for LED walls and live broadcast |
+| 🎚️ | Separate audio mix | Layered instrumental electronics with drums quantized to half beats; the title's first frame aligns with the downbeat |
+| 🛣️ | Two generation paths | The visual-model path handles look and texture; the code path guarantees typography accuracy and millisecond timing |
+| 🎨 | Eight style templates | Copy-ready prompts live in [`examples/`](./examples) and work with mainstream video generation platforms |
 
 ## 🎨 Styles
 
 ![Eight style overview](./assets/images/style-map.png)
 
-| # | Style | Visual keywords | Reference BPM | Prompt |
-| --- | --- | --- | --- | --- |
-| 1 | Luxury gold particles | Champagne gold, crystal shards, converging metal | ~155 | [01](./examples/01-luxury-gold-particles.md) |
-| 2 | Cyber glitch VJ | RGB split, glitch slices, HUD tunnels | ~120 | [02](./examples/02-cyber-glitch-vj.md) |
-| 3 | Synthwave neon | Purple/pink/cyan, grid horizon, synthwave | ~110 | [03](./examples/03-synthwave-neon.md) |
-| 4 | Tech business HUD | Blue-white light beams, networks, data rings | ~124 | [04](./examples/04-tech-hud-blue.md) |
-| 5 | Minimal kinetic type | Flat background, large type, hard-cut layout | ~128 | [05](./examples/05-minimal-kinetic-type.md) |
-| 6 | 3D liquid chrome | Liquid metal, holographic reflection, brushed mirror | ~100 | [06](./examples/06-liquid-chrome-logo.md) |
-| 7 | Red-and-gold oriental | Gilded ink wash, auspicious clouds, calligraphic title | ~120 | [07](./examples/07-red-gold-oriental.md) |
-| 8 | Vaporwave VHS | Pink/cyan contrast, CRT scanlines, tape noise | ~96 | [08](./examples/08-vaporwave-vhs.md) |
+| # | Style | Visual keywords | Reference BPM | Support | Prompt |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Luxury gold particles | Champagne gold, crystal shards, converging metal | ~155 | ✅ Native | [01](./examples/01-luxury-gold-particles.md) |
+| 2 | Cyber glitch VJ | RGB split, glitch slices, HUD tunnels | ~120 | ✅ Native | [02](./examples/02-cyber-glitch-vj.md) |
+| 3 | Synthwave neon | Purple/pink/cyan, grid horizon, synthwave | ~110 | ✅ Native | [03](./examples/03-synthwave-neon.md) |
+| 4 | Tech business HUD | Blue-white beams, networks, data rings | ~124 | ✅ Native | [04](./examples/04-tech-hud-blue.md) |
+| 5 | Minimal kinetic type | Flat background, large type, hard-cut layout | ~128 | ✅ Native | [05](./examples/05-minimal-kinetic-type.md) |
+| 6 | 3D liquid chrome | Liquid metal, holographic reflection, brushed mirror | ~100 | ✅ Native | [06](./examples/06-liquid-chrome-logo.md) |
+| 7 | Red-and-gold oriental | Gilded ink wash, auspicious clouds, calligraphic title | ~120 | 🟡 Partial | [07](./examples/07-red-gold-oriental.md) |
+| 8 | Vaporwave VHS | Pink/cyan contrast, CRT scanlines, tape noise | ~96 | 🟡 Partial | [08](./examples/08-vaporwave-vhs.md) |
 
-Representational elements in styles such as the oriental variant (zodiac animals, ink objects, plaster busts) require user-supplied reference images rather than free generation. Realistic human likenesses, public figures, and recognizable IP are out of scope.
+> 🟡 Partial means the style is supported, but representational elements (zodiac animals, ink objects, plaster busts) require user-supplied reference images rather than free generation. Realistic human likenesses, public figures, and recognizable IP are out of scope.
 
 ## 🔄 How a run works
 
-### What you will be asked first
+```mermaid
+flowchart LR
+    A[Duration · BPM · aspect] --> B[Style and palette]
+    B --> C[First/last anchor frames]
+    C --> D{Image review}
+    D -- Revision --> C
+    D -- Approved --> E[Video model / code render]
+    E --> F[Resolution pick]
+    F --> G[Beat lock and audio mix]
+    G --> H[Measured self-check]
+    H --> I[MP4 delivery]
+```
 
-The skill does not generate any video up front. It aligns on a set of parameters first; optional items can be skipped and filled with defaults:
+### Parameters confirmed up front
 
-- **End title text** (required): for example `SHOW OPEN`, a brand name, or an event name. All-caps English gives the most stable particle-typography results.
-- **Duration and aspect ratio**: typically 3–15 seconds (10 seconds by default); 16:9 for LED and landscape screens, 9:16 for short video.
-- **Playback context**: LED stage wall, launch event, mobile preview, live stream, etc. This drives resolution and flash-safety choices.
-- **Style and palette**: eight styles to choose from. If you are unsure, the skill walks you through a few short questions to narrow the direction, then picks a palette and rhythm preset.
-- **Rhythm**: give a BPM directly, or just describe the feel — restrained and premium, steadily building, or fast cuts throughout — and it is mapped onto a beat grid.
+Optional items can be skipped and are filled with defaults:
+
+- **End title text** (required): `SHOW OPEN`, a brand name, or an event name. All-caps English gives the most stable particle-typography results.
+- **Duration and aspect ratio**: 3–15 seconds, 10 by default; 16:9 for LED and landscape, 9:16 for short video.
+- **Playback context**: LED wall, launch event, mobile preview, or live stream. This drives resolution and flash-safety choices.
+- **Style and palette**: eight styles to choose from; when unsure, a few multiple-choice questions narrow the direction.
+- **Rhythm**: give a BPM directly, or describe the feel (restrained, steadily building, fast cuts throughout) and it is mapped onto a beat grid.
 
 ### Two checkpoints
 
-1. **Anchor-image review (before any video is produced)**: two images are generated first — a text-free opening frame and a final frame carrying the end title. The title spelling is checked letter by letter before the images reach you. You can reply in plain language with changes such as "denser particles", "switch to blue-purple", or "split the title into two lines". No video job is submitted until you approve the images.
-2. **Delivery resolution (before any video is produced)**: video models typically output only 720p–1080p natively, so the final spec is chosen at this point:
+1. **Anchor-image review (before any video is produced)**: two images come first — a text-free opening frame and a final frame with the end title. Spelling is checked letter by letter before the images are sent. Revisions are stated in plain language, such as "denser particles", "switch to blue-purple", or "split the title into two lines". No video job is submitted until the images are approved.
+2. **Delivery resolution (before any video is produced)**: video models usually output 720p–1080p natively, so the final spec is picked here:
 
    | Spec | Best for |
    | --- | --- |
-   | Native 720p–1080p | Mobile preview and internal review; fastest, no enhancement cost |
+   | Native 720p–1080p | Mobile preview and internal review; no enhancement cost |
    | AI-upscaled 2K (2560×1440) | Balanced option |
-   | AI-upscaled 4K (3840×2160) | Default recommendation for LED walls; the highest spec the skill proactively offers |
+   | AI-upscaled 4K (3840×2160) | Default recommendation for LED walls |
 
-   Enhancement comes in two tiers, standard and professional, the latter aimed at cinematic-grade output. Before an upscale job is actually submitted, you get one more confirmation showing source spec → target spec, estimated time, and billing impact. On the code path there is no native low-resolution limitation: frames render directly at the target resolution (3840×2160, 30 fps by default), so no upscaling is needed.
+   Upscaling comes in standard and professional tiers. A second confirmation shows source spec, target spec, estimated time, and billing impact before the job is submitted. The code path has no native-resolution limit: frames render directly at the target resolution (3840×2160, 30fps by default), with no upscaling step.
 
 ### Delivery and revisions
 
-- The final file is an MP4 (30 fps constant frame rate, yuv420p, faststart with `moov` first for instant playback on web and LED walls), with a layered, instrumental electronic score.
-- If you only need copy assets, you can ask for paste-ready prompts, the two anchor images, or parameterized code instructions for a motion-graphics agent.
-- After delivery, any element can be changed in one sentence: title text, pacing, palette, visual elements, aspect ratio, duration, or type treatment. Only the parts you name are changed; everything else carries over.
+- The deliverable is an MP4: constant frame rate, yuv420p, faststart with `moov` first for instant playback on web and LED walls, with an instrumental electronic score.
+- You can also take just the prompts, the two anchor images, or code instructions for a motion-graphics agent.
+- Post-delivery changes take one sentence — title text, pacing, palette, visual elements, aspect ratio, duration, or type treatment. Anything not named stays as it was.
 - Flash-safety rules apply unchanged in every version.
+
+## 🚧 Limits
+
+- The skill ships no video model of its own; visual quality depends on the third-party generation platform and its account quota.
+- Measured self-checks require local `ffmpeg`, Python 3, numpy, and Pillow.
+- Representational elements in styles such as the oriental variant need user-supplied reference images; animals, people, and objects are not generated from imagination.
+- Realistic human likenesses, public figures, recognizable IP, and trademarked content are out of scope.
+- The code-render path suits graphic and typographic pieces, not live-action realism.
 
 ## 📦 Install
 
@@ -121,10 +152,10 @@ For clients without a skill mechanism, paste [`SKILL.md`](./skills/show-open-sla
 .
 ├── skills/show-open-slam/        # The skill itself
 │   ├── SKILL.md                  # Main entry: workflow, parameters, rules
-│   └── references/               # 7 reference documents
+│   └── references/               # Reference documents
 ├── examples/                     # Copy-ready prompts for eight styles
 ├── assets/
-│   ├── images/                   # Posters, style map
+│   ├── images/                   # Style map and cover frames
 │   └── videos/                   # Sample MP4 clips with audio
 ├── LICENSE
 ├── README.md                     # Chinese
